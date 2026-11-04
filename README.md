@@ -28,12 +28,25 @@
 
 ------
 
-In a conda env with cuda available, run:
+Create a fresh Python 3.11 environment on a Linux machine with an NVIDIA GPU:
 
 ```
-conda create --name MTID python==3.10
+conda create --name MTID python==3.11
 conda activate MTID
 pip install -r requirements.txt
+pip check
+```
+
+The requirements use PyTorch 2.13.0 and patched versions of certifi, fsspec,
+idna, and filelock. Python 3.11 or newer is required for filelock 4.2.1;
+Python 3.10 would select an older, vulnerable release without this pin.
+The default PyPI Linux build of PyTorch 2.13.0 uses CUDA 13.0;
+use a GPU and NVIDIA driver compatible with that runtime. CUDA libraries
+and Triton are selected by PyTorch's package dependencies, so do not reuse
+the old manually pinned CUDA 12 packages. Check GPU availability before training:
+
+```bash
+python -c "import torch; print(torch.__version__, torch.version.cuda); assert torch.cuda.is_available()"
 ```
 
 ### Data Preparation

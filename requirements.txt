@@ -1,30 +1,19 @@
+# Python 3.11+ is required by the patched filelock release.
 annotated-types==0.7.0
-certifi==2025.6.15
+certifi==2026.10.18
 charset-normalizer==3.4.2
 click==8.2.1
 einops==0.8.1
-fsspec==2025.5.1
+# Pin PyTorch's indirect dependency to the patched release.
+filelock==4.2.1
+fsspec==2026.6.0
 gitdb==4.0.12
-idna==3.10
+idna==3.15
 Jinja2==3.1.6
 MarkupSafe==3.0.2
 mpmath==1.3.0
 networkx==3.4.2
 numpy==2.2.6
-nvidia-cublas-cu12==12.6.4.1
-nvidia-cuda-cupti-cu12==12.6.80
-nvidia-cuda-nvrtc-cu12==12.6.77
-nvidia-cuda-runtime-cu12==12.6.77
-nvidia-cudnn-cu12==9.5.1.17
-nvidia-cufft-cu12==11.3.0.4
-nvidia-cufile-cu12==1.11.1.6
-nvidia-curand-cu12==10.3.7.77
-nvidia-cusolver-cu12==11.7.1.2
-nvidia-cusparse-cu12==12.5.4.2
-nvidia-cusparselt-cu12==0.6.3
-nvidia-nccl-cu12==2.26.2
-nvidia-nvjitlink-cu12==12.6.85
-nvidia-nvtx-cu12==12.6.77
 packaging==25.0
 platformdirs==4.3.8
 psutil==7.0.0
@@ -36,9 +25,9 @@ sentry-sdk==2.30.0
 setproctitle==1.3.6
 smmap==5.0.2
 sympy==1.14.0
-torch==2.8.0
+# Let PyTorch select its matching CUDA runtime and Triton dependencies.
+torch==2.13.0
 tqdm==4.67.1
-triton==3.3.1
 typing-inspection==0.4.1
 typing_extensions==4.14.0
 wandb==0.20.1
